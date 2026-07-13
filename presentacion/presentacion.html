@@ -147,6 +147,23 @@
     .slide{padding:40px 44px 76px}.body{grid-template-columns:1fr;gap:24px}
     .cover h1{font-size:48px}.cover{padding:0 44px}
   }
+  /* ---------- PRINT / PDF: cada slide en su propia página ---------- */
+  @media print{
+    @page{ size:13.333in 7.5in; margin:0; }
+    *{ -webkit-print-color-adjust:exact !important; print-color-adjust:exact !important; }
+    html,body{ height:auto; overflow:visible; background:#fff; }
+    .progress,.nav,.counter,.dots{ display:none !important; }
+    .deck{ position:static; }
+    .slide{
+      display:flex !important;
+      position:relative !important;
+      inset:auto !important;
+      width:1280px; height:720px; overflow:hidden;
+      page-break-after:always; break-after:page;
+      animation:none !important;
+    }
+    .slide:last-child{ page-break-after:auto; break-after:auto; }
+  }
 </style>
 </head>
 <body>
