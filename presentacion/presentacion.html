@@ -206,6 +206,27 @@
     </div>
   </section>
 
+  <!-- CONTENEDORES -->
+  <section class="slide">
+    <div class="topbar"><div class="kicker"><span class="dot"></span>Contenedores</div><div class="brandtag"><b>Docker</b> · Compose</div></div>
+    <h1 class="title">Contenedores y entorno local<span class="bar"></span></h1>
+    <div class="body">
+      <div>
+        <ul class="points">
+          <li><span class="ic">🐳</span><div><b>Una imagen por componente</b><small>publicadas en Amazon ECR</small></div></li>
+          <li><span class="ic">🧱</span><div><b>Multi-stage build</b><small>imagen final ligera, solo el artefacto</small></div></li>
+          <li><span class="ic">💻</span><div><b>Docker Compose local</b><small>red interna + gateway nginx para probar antes de la nube</small></div></li>
+        </ul>
+      </div>
+      <div class="arch">
+        <div class="node svc" style="margin-bottom:12px">front · nginx:alpine<small>puerto 80</small></div>
+        <div class="node svc" style="margin-bottom:12px">back-ventas · temurin-alpine<small>puerto 8080</small></div>
+        <div class="node svc" style="margin-bottom:12px">back-despachos · temurin-alpine<small>puerto 8080</small></div>
+        <div class="node db">mysql:8.0<small>puerto 3306 (interno)</small></div>
+      </div>
+    </div>
+  </section>
+
   <!-- 3 · ARQUITECTURA -->
   <section class="slide">
     <div class="topbar"><div class="kicker"><span class="dot"></span>Arquitectura final</div><div class="brandtag"><b>Amazon</b> EKS</div></div>
@@ -320,6 +341,20 @@
     </div>
   </section>
 
+  <!-- SEGURIDAD -->
+  <section class="slide">
+    <div class="topbar"><div class="kicker"><span class="dot"></span>Seguridad básica</div><div class="brandtag"><b>Hardening</b></div></div>
+    <h1 class="title">Endurecimiento y buenas prácticas<span class="bar"></span></h1>
+    <div class="body solo">
+      <div class="cards" style="grid-template-columns:repeat(4,1fr)">
+        <div class="pcard"><div class="h"><span class="e">🪶</span> Imágenes ligeras</div><div class="sol" style="border:0;padding:0">Bases <b>alpine/slim</b> (temurin, nginx, node) + multi-stage → menor superficie de ataque.</div></div>
+        <div class="pcard"><div class="h"><span class="e">🚪</span> Puertos mínimos</div><div class="sol" style="border:0;padding:0">Solo el <b>front (80)</b> es público; backends y MySQL quedan internos (ClusterIP).</div></div>
+        <div class="pcard"><div class="h"><span class="e">🛡️</span> Security Groups</div><div class="sol" style="border:0;padding:0">Reglas restrictivas gestionadas por EKS entre nodos, pods y el ELB.</div></div>
+        <div class="pcard"><div class="h"><span class="e">🔐</span> Secretos + IAM</div><div class="sol" style="border:0;padding:0">Credenciales en Secrets y <b>mínimo privilegio</b> con roles IAM.</div></div>
+      </div>
+    </div>
+  </section>
+
   <!-- 5 · DESPLIEGUE -->
   <section class="slide">
     <div class="topbar"><div class="kicker"><span class="dot"></span>Despliegue</div><div class="brandtag"><b>ECR</b> · Secrets</div></div>
@@ -418,6 +453,25 @@
         </ul>
       </div>
       <div class="shot"><div class="bar"><i></i><i></i><i></i><span>kubectl get hpa · scale-in</span></div><img src="img/hpa-scalein.png" alt="scale-in"/></div>
+    </div>
+  </section>
+
+  <!-- OBSERVABILIDAD -->
+  <section class="slide">
+    <div class="topbar"><div class="kicker"><span class="dot"></span>Observabilidad</div><div class="brandtag"><b>CloudWatch</b> · Actions</div></div>
+    <h1 class="title">Logs y métricas centralizados<span class="bar"></span></h1>
+    <div class="body">
+      <div>
+        <ul class="points">
+          <li><span class="ic">📜</span><div><b>Logs del pipeline</b><small>ejecución completa visible en GitHub Actions</small></div></li>
+          <li><span class="ic">☁️</span><div><b>Logs de la app en CloudWatch</b><small>Container Insights · Logs Insights</small></div></li>
+          <li><span class="ic">📊</span><div><b>Métricas de recursos</b><small>CPU, memoria y peticiones del clúster</small></div></li>
+        </ul>
+      </div>
+      <div class="shot">
+        <div class="bar"><i></i><i></i><i></i><span>CloudWatch · Logs Insights</span></div>
+        <img src="img/logs-cloudwatch.gif" alt="logs en CloudWatch"/>
+      </div>
     </div>
   </section>
 
