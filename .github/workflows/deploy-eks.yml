@@ -1,9 +1,15 @@
 name: CI/CD Innovatech EKS
 
-# Disparo manual: el cluster EKS se crea/borra bajo demanda en el Learner Lab,
-# por eso el deploy se ejecuta a mano (Actions -> Run workflow) y NO en cada push
-# (evita runs fallidos al publicar docs o la presentacion).
+# Se dispara AUTOMATICAMENTE en cada push de codigo a main (build -> push -> deploy).
+# Ignora cambios de documentacion/presentacion para no lanzar despliegues innecesarios.
+# Tambien se puede ejecutar a mano desde Actions -> Run workflow.
 on:
+  push:
+    branches: [ main ]
+    paths-ignore:
+      - '**.md'
+      - 'presentacion/**'
+      - 'infra/**'
   workflow_dispatch: {}
 
 env:
